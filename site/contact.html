@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Crooked Sink</title>
+<meta name="description" content="Crooked Sink, a rock and metal cover band from Ghent, Belgium.">
+<meta name="theme-color" content="#0D100C">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script></head>
+<body data-page="contact"><main id="main">
+<section class="wrap reveal"><h2>Book Crooked Sink</h2>
+<form id="form"><div class="row"><label>Name<input name="name" required maxlength="100" autocomplete="name"></label><label>Email<input type="email" name="email" required maxlength="200" autocomplete="email"></label></div>
+<div class="row"><label>Event date<input type="date" name="event_date"></label><label>Venue / location<input name="venue" maxlength="200"></label></div>
+<label>Type of event<select name="event_type"><option value="wedding">Wedding</option><option value="corporate">Corporate</option><option value="private">Private</option><option value="festival">Festival</option><option value="other">Other</option></select></label>
+<label>Message<textarea name="message" rows="5" maxlength="2000"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div><button class="btn" type="submit">Send request</button> <span id="msg" role="status"></span></div></form></section>
+<section class="wrap reveal"><div class="two"><div><h2>What we need from you</h2><ul id="needs"></ul><p><strong>We reply within 48 hours.</strong></p><p>Phone: <a id="phone"></a><br>Email: <a id="mail"></a></p></div><iframe class="embed" id="map" title="Map of Ghent" loading="lazy"></iframe></div></section>
+<section class="wrap reveal"><h2>Plan an intro call</h2><div id="cal"></div></section>
+</main></body></html>

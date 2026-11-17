@@ -1,0 +1,22 @@
+# Crooked Sink TrailBase config. Visitors: read content, create bookings and votes. Everything else needs the admin login.
+email {}
+server {
+  application_name: "Crooked Sink"
+  logs_retention_sec: 604800
+}
+auth {
+  auth_token_ttl_sec: 3600
+  refresh_token_ttl_sec: 2592000
+}
+jobs {}
+record_apis: [
+  { name: "settings" table_name: "settings" acl_world: [READ] },
+  { name: "members" table_name: "members" acl_world: [READ] },
+  { name: "tracks" table_name: "tracks" acl_world: [READ] },
+  { name: "slides" table_name: "slides" acl_world: [READ] },
+  { name: "shows" table_name: "shows" acl_world: [READ] },
+  { name: "poll_options" table_name: "poll_options" acl_world: [READ] },
+  { name: "poll_tally" table_name: "poll_tally" acl_world: [READ] },
+  { name: "poll_votes" table_name: "poll_votes" acl_world: [CREATE] },
+  { name: "bookings" table_name: "bookings" acl_world: [CREATE] }
+]

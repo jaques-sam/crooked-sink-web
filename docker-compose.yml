@@ -1,0 +1,21 @@
+services:
+  crookedsink:
+    build: .
+    image: crookedsink-trailbase:local
+    container_name: crookedsink
+    restart: unless-stopped
+    # Must own ./data. On a Synology run `id <your user>` over SSH and put the numbers in .env.
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@crookedsink.be}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?copy .env.example to .env and set ADMIN_PASSWORD}
+    volumes:
+      - ./data:/app/traildepot   # database, uploads, config; back this folder up
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:4000/api/healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
