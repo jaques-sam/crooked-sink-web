@@ -58,6 +58,7 @@ nav a:hover,nav a[aria-current]{border-bottom-color:var(--gold);color:var(--gold
 .bar{background:var(--surface-2);margin:8px 0;position:relative;overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--green);transition:width .8s}
 .bar span{position:relative;display:flex;justify-content:space-between;padding:10px 12px;font-size:.95rem}
+.poll fieldset{border:0;padding:0;margin:0}
 .poll label{display:flex;gap:10px;align-items:center;padding:10px 0;cursor:pointer;font-weight:400}
 .poll input{width:20px;height:20px;accent-color:var(--gold)}
 .poll .btn{margin-top:10px}
