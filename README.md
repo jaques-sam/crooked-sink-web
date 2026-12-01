@@ -2,14 +2,15 @@
 
 Plain HTML/CSS/JS served by [TrailBase](https://trailbase.io) (Rust + SQLite, one container). The band edits everything in the TrailBase admin; no code needed.
 TrailBase is pre-1.0 ("alpha"): pin the image tag in `Dockerfile` once you are happy, and keep backups.
+The image is built on each host (`crookedsink-trailbase:local`) and is never pushed to a registry.
 
-## Run (Synology / any Docker)
+## Run (Synology / any Docker or Podman)
 ```bash
 cp .env.example .env     # set ADMIN_PASSWORD (first start only); PUID/PGID = owner of ./data (`id <user>` over SSH)
-docker compose up -d --build
+docker compose up -d --build --wait
 ```
-- Site: http://localhost:14000 (`PORT`)
-- Admin: http://localhost:14000/_/admin/ , log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+- Site: http://localhost:4000 (`PORT`)
+- Admin: http://localhost:4000/_/admin/ , log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` (`ADMIN_EMAIL` defaults to `admin@crookedsink.be`)
 - First start creates the schema, sample content (4 members, 5 tracks, poll, shows) and the admin. Data lives in `./data` (database, uploads, config): back that folder up.
 - Change the admin password later: `docker exec crookedsink /app/trail user change-password <email> <new>`.
 
@@ -36,10 +37,10 @@ Missing photos and images fall back to placeholders.
 Control Panel -> Login Portal -> Advanced -> Reverse Proxy: `crookedsink.be` HTTPS -> `localhost:4000`, with a Let's Encrypt certificate. Consider limiting `/_/admin` to your LAN or VPN.
 
 ## Update the NAS
-`./scripts/deploy.sh` uploads `site/`, `seed/` and the Docker files over `ssh nas` and rebuilds the container (about 20 s downtime). `./data` and `.env` on the NAS (database, uploads, config, admin) are never touched. New migrations in `seed/migrations/` are applied on restart; `config.textproto` is only installed on first start, so edit it in `/volume1/docker/crookedsink/data/` directly.
+`./scripts/deploy.sh` uploads what the image is built from (`site/`, `seed/`, `scripts/`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`) over `ssh nas`, rebuilds the container and waits until it is healthy (about 20 s downtime). Override the target with `NAS_HOST`, `NAS_DIR` and `DOCKER_BIN`. `./data` and `.env` on the NAS (database, uploads, config, admin) are never touched. New migrations in `seed/migrations/` are applied on restart; `config.textproto` is only installed on first start, so edit it in `/volume1/docker/crookedsink/data/` directly.
 
 ## Pull the NAS data into the local site
 `./scripts/pull-from-nas.sh` copies the live database (a consistent snapshot, taken while the NAS keeps running), `uploads/` and `config.textproto` from the NAS over `./data` and restarts the local container. The NAS is only read. The previous local data stays in `./data.before-pull` (one generation). The NAS admin account comes along, so locally you log in with the NAS admin password.
 
 ## Develop
-Edit `site/` and `docker cp` it into the container, or rebuild. Schema changes are new files in `seed/migrations/` (`U<timestamp>__name.sql`, append-only).
+Edit `site/` and `docker cp` it into the container, or rebuild. Schema changes are new files in `seed/migrations/`, append-only: `U<version>__name.sql` with a version higher than the highest existing one (the next is `U1800000003`). Never edit a migration that has already run: TrailBase runs each version once, so the edit never reaches existing databases (the NAS) and can be rejected as divergent.
