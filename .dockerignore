@@ -3,3 +3,4 @@ data.before-pull
 .env
 .git
 README.md
+CLAUDE.md
