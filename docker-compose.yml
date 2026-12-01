@@ -9,12 +9,12 @@ services:
     ports:
       - "${PORT:-4000}:4000"
     environment:
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@crookedsink.be}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}   # empty: the default in scripts/entrypoint.sh
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?copy .env.example to .env and set ADMIN_PASSWORD}
     volumes:
       - ./data:/app/traildepot   # database, uploads, config; back this folder up
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:4000/api/healthcheck"]
+      test: ["CMD-SHELL", "wget -q --spider \"$$HEALTH_URL\""]   # HEALTH_URL is set in the Dockerfile
       interval: 30s
       timeout: 5s
       retries: 3

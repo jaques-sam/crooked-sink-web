@@ -6,5 +6,6 @@ COPY site /app/site
 COPY seed /app/seed
 COPY --chmod=755 scripts/entrypoint.sh /entrypoint.sh
 USER trailbase
-ENV HOME=/tmp DEPOT=/app/traildepot PUBLIC_DIR=/app/site ADDRESS=0.0.0.0:4000
+ENV HOME=/tmp DEPOT=/app/traildepot PUBLIC_DIR=/app/site ADDRESS=0.0.0.0:4000 \
+    HEALTH_URL=http://127.0.0.1:4000/api/healthcheck
 ENTRYPOINT ["/entrypoint.sh"]
