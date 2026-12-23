@@ -55,6 +55,9 @@ from code. Runs on a Synology NAS behind the DSM reverse proxy; `README.md` has 
 - Every page carries the same `<head>` block (no build step to share it): change all five pages together, but keep
   each page's own `<title>` and `<meta name="description">`.
 - Styling goes in `style.css` (CSS custom properties in `:root`), not inline styles, except values computed in JS.
+- `img/crooked-sink.svg` is the single source of the title artwork, on a transparent background: the home title, the
+  dimmed backdrop (`#only-scene`), the water shimmer (`#only-water`) and the header logo (`<use>` of `#wordmark`). Keep
+  those ids. The "Somewhere between control and chaos" line is part of the image, not of the `settings` table.
 - Motion only inside `@media (prefers-reduced-motion: no-preference)`, and JS motion checks `reduced`. Content must be
   fully visible without animation.
 - Accessibility: real HTML elements, labels on every input, visible focus, WCAG AA contrast (the computed ratios are

@@ -36,12 +36,20 @@ function layout(settings) {
   const here = location.pathname.split('/').pop() || 'index.html'
   const nav = PAGES.filter(([p]) => p !== 'shows.html' || settings.shows_enabled)
     .map(([p, n]) => `<a href="/${p}"${p === here ? ' aria-current="page"' : ''}>${n}</a>`).join('')
-  document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap"><a class="logo" href="/">Crooked Sink</a><nav aria-label="Main">${nav}</nav></div></header>`)
+  document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Skip to content</a><img class="art scene" src="/img/crooked-sink.svg#only-scene" alt="" width="1520" height="840"><header class="site"><div class="wrap"><a class="logo" href="/" aria-label="Crooked Sink, home"><img src="/img/icon.svg" alt="" width="34" height="34"><svg viewBox="230 483 1352 62" aria-hidden="true"><use href="/img/crooked-sink.svg#wordmark"/></svg></a><nav aria-label="Main">${nav}</nav></div></header>`)
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap"><div class="social">${social(settings)}</div><p>&copy; ${new Date().getFullYear()} Crooked Sink &middot; crookedsink.be &middot; <a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a></p></div></footer>`)
+}
+
+// Home: the big title fades into the dimmed scene behind the page while the header logo takes over (see --scroll in style.css).
+function dockTitle() {
+  const update = () => document.body.style.setProperty('--scroll', Math.min(1, scrollY / (innerHeight * 0.3)).toFixed(3))
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update)
+  update()
 }
 
 const pages = {
   async index(settings) {
+    dockTitle()
     $('#tagline').textContent = settings.tagline
     $('#intro').textContent = settings.intro
     const slides = await ordered('slides')
