@@ -65,7 +65,7 @@ const pages = {
     $('#story').textContent = settings.story
     $('#genres').innerHTML = csv(settings.genres).map((g) => `<li>${esc(g)}</li>`).join('')
     $('#members').innerHTML = (await ordered('members')).map((m, i) =>
-      `<div class="member"><img src="${file('members', m, 'photo') || PORTRAITS[m.name] || placeholder('member', i)}" alt="${esc(m.name)}" width="72" height="72" loading="lazy"><div><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.role)}</span><br>${esc(m.bio)}</div></div>`).join('')
+      `<div class="member"><img src="${file('members', m, 'photo') || PORTRAITS[m.name] || placeholder('member', i)}" alt="${esc(m.name)}" width="160" height="160" loading="lazy"><div><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.role)}</span><br>${esc(m.bio)}</div></div>`).join('')
   },
 
   async music() {

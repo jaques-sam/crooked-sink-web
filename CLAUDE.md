@@ -20,7 +20,8 @@ from code. Runs on a Synology NAS behind the DSM reverse proxy; `README.md` has 
 
 ## Commands
 - Use `podman` (`docker` is a symlink to it); `docker compose` runs through the external compose provider.
-- Run locally: `cp .env.example .env` (once), then `docker compose up -d --build --wait`. Site on `PORT` (4000),
+- Run locally: `cp .env.example .env` (once), then `docker compose up -d --build --wait`. Site on
+  `PORT` (14000 locally, set in `.env`; the compose default 4000 is for the NAS, whose reverse proxy points there),
   admin on `/_/admin/`.
 - The container name `crookedsink` may already be taken by another checkout. To test without touching it, add a
   compose override that sets another `container_name` and run with another `PORT`; `down` it afterwards.

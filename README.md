@@ -9,8 +9,8 @@ The image is built on each host (`crookedsink-trailbase:local`) and is never pus
 cp .env.example .env     # set ADMIN_PASSWORD (first start only); PUID/PGID = owner of ./data (`id <user>` over SSH)
 docker compose up -d --build --wait
 ```
-- Site: http://localhost:4000 (`PORT`)
-- Admin: http://localhost:4000/_/admin/ , log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` (`ADMIN_EMAIL` defaults to `admin@crookedsink.be`)
+- Site: http://localhost:14000 (set `PORT=14000` in the local `.env`; without it the port is 4000, which the NAS uses)
+- Admin: http://localhost:14000/_/admin/ , log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` (`ADMIN_EMAIL` defaults to `admin@crookedsink.be`)
 - First start creates the schema, sample content (4 members, 5 tracks, poll, shows) and the admin. Data lives in `./data` (database, uploads, config): back that folder up.
 - Change the admin password later: `docker exec crookedsink /app/trail user change-password <email> <new>`.
 
