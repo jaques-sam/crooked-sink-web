@@ -56,6 +56,7 @@ from code. Runs on a Synology NAS behind the DSM reverse proxy; `README.md` has 
 - Use the helpers in `app.js` (`list`, `ordered`, `get`/`records`, `post`, `file`, `placeholder`, `upcoming`) instead of
   new `fetch` calls. Each page is a function in `pages`, chosen by `<body data-page>`.
 - Rows without an upload fall back to `placeholder(kind, i)`; add the SVGs and update `PLACEHOLDERS` together.
+  Members first fall back to the photo in `PORTRAITS` (`img/member-<name>.png`), matched on the member's name.
 - Every page carries the same `<head>` block (no build step to share it): change all five pages together, but keep
   each page's own `<title>` and `<meta name="description">`.
 - Styling goes in `style.css` (CSS custom properties in `:root`), not inline styles, except values computed in JS.

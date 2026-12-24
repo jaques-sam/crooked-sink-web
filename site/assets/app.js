@@ -17,6 +17,8 @@ const file = (table, row, col) => (row[col] ? `${API}/${table}/${row.id}/file/${
 // Stand-ins in /img for rows without an uploaded image: <kind>-1.svg .. <kind>-<count>.svg
 const PLACEHOLDERS = { slide: 3, member: 4, past: 8 }
 const placeholder = (kind, i) => `/img/${kind}-${(i % PLACEHOLDERS[kind]) + 1}.svg`
+// Band photos in /img, matched on the member's name. A photo uploaded in the admin wins.
+const PORTRAITS = { Frederik: '/img/member-frederik.png', Maarten: '/img/member-maarten.png', Sam: '/img/member-sam.png' }
 const upcoming = (shows, now = new Date()) => shows.filter((show) => new Date(show.date) >= now)
 const STORAGE = { voter: 'cs-voter', vote: (month) => `cs-vote-${month}` }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -61,7 +63,7 @@ const pages = {
     $('#story').textContent = settings.story
     $('#genres').innerHTML = csv(settings.genres).map((g) => `<li>${esc(g)}</li>`).join('')
     $('#members').innerHTML = (await ordered('members')).map((m, i) =>
-      `<div class="member"><img src="${file('members', m, 'photo') || placeholder('member', i)}" alt="${esc(m.name)}" width="72" height="72" loading="lazy"><div><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.role)}</span><br>${esc(m.bio)}</div></div>`).join('')
+      `<div class="member"><img src="${file('members', m, 'photo') || PORTRAITS[m.name] || placeholder('member', i)}" alt="${esc(m.name)}" width="72" height="72" loading="lazy"><div><strong>${esc(m.name)}</strong> <span class="muted">${esc(m.role)}</span><br>${esc(m.bio)}</div></div>`).join('')
   },
 
   async music() {
