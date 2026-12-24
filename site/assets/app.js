@@ -18,7 +18,7 @@ const file = (table, row, col) => (row[col] ? `${API}/${table}/${row.id}/file/${
 const PLACEHOLDERS = { slide: 3, member: 4, past: 8 }
 const placeholder = (kind, i) => `/img/${kind}-${(i % PLACEHOLDERS[kind]) + 1}.svg`
 // Band portraits in /img, matched on the member's name. A photo uploaded in the admin wins.
-const PORTRAITS = { Frederik: '/img/member-frederik.jpg', Maarten: '/img/member-maarten.jpg', Sam: '/img/member-sam.jpg' }
+const PORTRAITS = { Frederik: '/img/member-frederik.jpg', Maarten: '/img/member-maarten.jpg', Sam: '/img/member-sam.jpg', Stefanie: '/img/member-stefanie.jpg' }
 const upcoming = (shows, now = new Date()) => shows.filter((show) => new Date(show.date) >= now)
 const STORAGE = { voter: 'cs-voter', vote: (month) => `cs-vote-${month}` }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
