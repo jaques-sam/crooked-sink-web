@@ -60,6 +60,8 @@ from code. Runs on a Synology NAS behind the DSM reverse proxy; `README.md` has 
 - Every page carries the same `<head>` block (no build step to share it): change all five pages together, but keep
   each page's own `<title>` and `<meta name="description">`.
 - Styling goes in `style.css` (CSS custom properties in `:root`), not inline styles, except values computed in JS.
+- Colours live only in `:root` of `style.css`: `--accent*` (green) is the main colour, `--alt*` (red) the sparse second
+  one. `app.js` derives `theme-color` from `--bg`. Images in `img/` cannot read these, so recolour them by hand.
 - `img/crooked-sink.svg` is the single source of the title artwork, on a transparent background: the home title, the
   dimmed backdrop (`#only-scene`), the water shimmer (`#only-water`) and the header logo (`<use>` of `#wordmark`). Keep
   those ids. The "Nice girls don’t play this loud" line is part of the image, not of the `settings` table.

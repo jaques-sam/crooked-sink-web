@@ -31,6 +31,8 @@ const social = (settings) => SOCIALS.filter((k) => url(settings[k + '_url']))
 const PAGES = [['index.html', 'Home'], ['about.html', 'About'], ['music.html', 'Music'], ['shows.html', 'Shows'], ['contact.html', 'Contact']]
 
 function layout(settings) {
+  // Browser chrome follows the page background, so the palette in style.css stays the only place with colours.
+  document.head.insertAdjacentHTML('beforeend', `<meta name="theme-color" content="${getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}">`)
   const here = location.pathname.split('/').pop() || 'index.html'
   const nav = PAGES.filter(([p]) => p !== 'shows.html' || settings.shows_enabled)
     .map(([p, n]) => `<a href="/${p}"${p === here ? ' aria-current="page"' : ''}>${n}</a>`).join('')
@@ -55,7 +57,7 @@ const pages = {
     slider($('#slider'), slides.length)
     const [next] = upcoming(await list('shows', '&order=date'))
     $('#next').innerHTML = next
-      ? `<p class="muted">Next show</p><h3>${esc(next.venue)}, ${esc(next.city)}</h3><p>${fmt(next.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>${url(next.tickets_url) ? `<p><a class="btn green" href="${url(next.tickets_url)}">Tickets</a></p>` : ''}`
+      ? `<p class="muted">Next show</p><h3>${esc(next.venue)}, ${esc(next.city)}</h3><p>${fmt(next.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>${url(next.tickets_url) ? `<p><a class="btn alt" href="${url(next.tickets_url)}">Tickets</a></p>` : ''}`
       : '<p class="muted">Next show</p><h3>New dates coming soon</h3>'
   },
 
@@ -84,7 +86,7 @@ const pages = {
     const up = upcoming(all)
     const past = all.filter((show) => !up.includes(show)).reverse().slice(0, PLACEHOLDERS.past)
     $('#upcoming').innerHTML = up.length ? up.map((show) =>
-      `<div class="show"><time datetime="${esc(show.date)}">${fmt(show.date)}</time><div class="grow"><strong>${esc(show.venue)}</strong><br><span class="muted">${esc(show.city)}</span></div>${url(show.tickets_url) ? `<a class="btn green" href="${url(show.tickets_url)}">Tickets</a>` : ''}</div>`).join('') : '<p class="muted">No upcoming shows yet.</p>'
+      `<div class="show"><time datetime="${esc(show.date)}">${fmt(show.date)}</time><div class="grow"><strong>${esc(show.venue)}</strong><br><span class="muted">${esc(show.city)}</span></div>${url(show.tickets_url) ? `<a class="btn alt" href="${url(show.tickets_url)}">Tickets</a>` : ''}</div>`).join('') : '<p class="muted">No upcoming shows yet.</p>'
     if (up.length) countdown(new Date(up[0].date))
     else $('#countdown').innerHTML = '<p class="muted">New dates coming soon.</p>'
     $('#past').innerHTML = past.map((show, i) => `<figure><img src="${file('shows', show, 'image') || placeholder('past', i)}" alt="" width="400" height="300" loading="lazy"><figcaption>${esc(show.venue)} &middot; ${fmt(show.date)}</figcaption></figure>`).join('')

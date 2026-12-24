@@ -1,13 +1,14 @@
 /* Crooked Sink. Plain CSS, no build step, system fonts (no third-party requests). Dark by default.
-   Contrast (WCAG AA, computed; second value on the dimmed red sun): ink 13.4 / 11.8, muted 8.1 / 7.2, leaf 8.9 / 7.9, accent text 6.9 / 6.1,
-   white on accent 5.0, ink on green 6.5. */
+   Contrast (WCAG AA, computed; second value on the dimmed green sun): ink 17.2 / 13.8, muted 10.4 / 8.4, accent text 10.2 / 8.2,
+   alt text 8.8 / 7.1, ink on accent fill 10.1, ink on alt fill 6.3.
+   Every colour of the site is in :root below. Only the images in /img carry their own copy. */
 /* Bebas Neue (SIL OFL 1.1), self-hosted Latin subset. Headings and logo only; body stays system sans. */
 @font-face{font-family:'Bebas Neue';src:url(/assets/fonts/bebas-neue.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 :root{color-scheme:dark;
-  --bg:#0B2A1C;--bg-end:#071F14;--surface:rgba(5,22,14,.82);--surface-2:#0C2519;--line:#24503A;
+  --bg:#010C0A;--bg-end:#010705;--surface:rgba(6,24,16,.82);--surface-2:#07190F;--line:#1B4029;--field:#6F8F7C;
   --ink:#F1EFE6;--muted:#B4BFB2;
-  --green:#1F6042;--deep:#0E3a26;--leaf:#9FD0AE;
-  --accent:#D6281A;--accent-text:#FF8D7C;--on-accent:#FFFFFF;
+  --accent:#3E934B;--accent-fill:#04421D;--accent-text:#7CCB8A; /* green: lines and shapes, filled areas, text */
+  --alt:#D6281A;--alt-fill:#A81F14;--alt-text:#FF8D7C;          /* red, the sparse second colour: same roles */
   --art-h:max(200px,calc(100svh - 290px));--scroll:1;
   --serif:'Bebas Neue',Impact,'Arial Narrow Bold','Arial Narrow',sans-serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 [data-page=index]{--scroll:0}
@@ -22,12 +23,12 @@ h2::before{content:"";display:inline-block;width:.42em;height:.74em;margin-right
 .h3{font-size:1.8rem}
 a{color:var(--accent-text)}img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
-::selection{background:var(--accent);color:var(--on-accent)}
+::selection{background:var(--accent-fill);color:var(--ink)}
 .wrap{max-width:1000px;margin:0 auto;padding-left:20px;padding-right:20px}
 section{padding:56px 0}.center{text-align:center}.muted{color:var(--muted)}.lead{font-size:1.15rem;max-width:60ch}
-.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--on-accent);padding:10px 16px;z-index:10}.skip:focus{left:0}
-header.site{background:rgba(6,24,15,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-@supports (backdrop-filter:blur(1px)){header.site{background:rgba(6,24,15,.72);backdrop-filter:blur(12px)}}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent-fill);color:var(--ink);padding:10px 16px;z-index:10}.skip:focus{left:0}
+header.site{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+@supports (backdrop-filter:blur(1px)){header.site{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px)}}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;flex-wrap:wrap;gap:4px 16px}
 .logo{display:flex;align-items:center;gap:12px;opacity:var(--scroll)}.logo:focus-visible{opacity:1}
 .logo svg{width:min(300px,70vw);height:auto}
@@ -44,10 +45,10 @@ nav a:hover,nav a[aria-current]{border-bottom-color:var(--accent);color:var(--ac
 .hero p{font-size:1.2rem;max-width:34ch;margin:20px auto 1.4em}
 
 /* the slanted shape sits in ::before, so it does not clip the focus outline */
-.btn{display:inline-block;position:relative;isolation:isolate;background:none;color:var(--on-accent);padding:13px 34px;border:0;font:700 1rem var(--sans);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .2s}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);transition:clip-path .2s}
+.btn{display:inline-block;position:relative;isolation:isolate;background:none;color:var(--ink);padding:13px 34px;border:0;font:700 1rem var(--sans);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent-fill);clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);transition:clip-path .2s}
 .btn:hover{transform:translateY(-2px)}.btn:hover::before{clip-path:polygon(0 0,100% 18%,100% 100%,0 82%)}
-.btn.green::before{background:var(--green)}
+.btn.alt::before{background:var(--alt-fill)}
 .slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px}
 .slider img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:2/1;object-fit:cover}
 .card{background:var(--surface);padding:22px;border-left:4px solid var(--accent);margin:24px 0;border-radius:0 6px 6px 0;box-shadow:0 0 0 1px var(--line)}
@@ -60,31 +61,31 @@ nav a:hover,nav a[aria-current]{border-bottom-color:var(--accent);color:var(--ac
 .members{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .member{display:flex;gap:14px;align-items:center}.member img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
 .tags{display:flex;gap:10px;flex-wrap:wrap;padding:0;list-style:none}
-.tags li{border:1px solid var(--leaf);color:var(--leaf);padding:4px 14px;border-radius:99px;font-size:.9rem}
-.track{background:var(--surface);padding:18px 22px;margin:14px 0;border-left:4px solid var(--leaf);border-radius:0 6px 6px 0;box-shadow:0 0 0 1px var(--line);transition:transform .25s}
+.tags li{border:1px solid var(--alt-text);color:var(--alt-text);padding:4px 14px;border-radius:99px;font-size:.9rem}
+.track{background:var(--surface);padding:18px 22px;margin:14px 0;border-left:4px solid var(--alt);border-radius:0 6px 6px 0;box-shadow:0 0 0 1px var(--line);transition:transform .25s}
 .track:hover{transform:translateX(4px)}
 .track h3{margin:0;font-size:1.6rem}.track audio{width:100%;margin-top:10px;color-scheme:dark}
 .bar{background:var(--surface-2);margin:8px 0;position:relative;overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--green);transition:width .8s}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--alt-fill);transition:width .8s}
 .bar span{position:relative;display:flex;justify-content:space-between;padding:10px 12px;font-size:.95rem}
 .poll fieldset{border:0;padding:0;margin:0}
 .poll label{display:flex;gap:10px;align-items:center;padding:10px 0;cursor:pointer;font-weight:400}
 .poll input{width:20px;height:20px;accent-color:var(--accent)}
 .poll .btn{margin-top:10px}
 .videos{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
-.vid{aspect-ratio:9/16;background:linear-gradient(170deg,var(--surface),var(--deep));color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.85rem;padding:8px;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}
-.vid:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--accent),0 8px 24px rgba(214,40,26,.2)}
+.vid{aspect-ratio:9/16;background:linear-gradient(170deg,var(--surface),var(--accent-fill));color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.85rem;padding:8px;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}
+.vid:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--accent),0 8px 24px color-mix(in srgb,var(--accent) 20%,transparent)}
 .vid iframe,.vid video{width:100%;height:100%;border:0}.vid strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem;letter-spacing:.04em}
 @media(max-width:560px){.videos{grid-template-columns:repeat(2,1fr)}}
 .show{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.show time{font-family:var(--serif);color:var(--leaf);font-size:1.5rem;min-width:120px;font-weight:400;letter-spacing:.04em}.show .grow{flex:1;min-width:150px}
+.show time{font-family:var(--serif);color:var(--alt-text);font-size:1.5rem;min-width:120px;font-weight:400;letter-spacing:.04em}.show .grow{flex:1;min-width:150px}
 .count{display:flex;gap:20px;justify-content:center;font-family:var(--serif);text-align:center}
 .count b{display:block;font-weight:400;font-size:3.4rem;color:var(--accent-text)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
 .grid figure{margin:0}.grid img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:4px}.grid figcaption{font-size:.85rem;padding-top:6px;color:var(--muted)}
 form{display:grid;gap:14px}
 label{font-size:.9rem;font-weight:600;display:grid;gap:4px}
-input,select,textarea{font:inherit;padding:11px;border:1px solid #6F8F7C;background:var(--surface-2);color:var(--ink);border-radius:3px;width:100%}
+input,select,textarea{font:inherit;padding:11px;border:1px solid var(--field);background:var(--surface-2);color:var(--ink);border-radius:3px;width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 ::placeholder{color:var(--muted);opacity:1}
 .hp{position:absolute;left:-999px;width:1px;height:1px;opacity:0}
@@ -94,7 +95,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 @media(max-width:760px){:root{--art-h:max(200px,min(100svh - 290px,72vw))}.art{top:112px}header.site .wrap{justify-content:center;padding-top:10px}}
 /* OpenStreetMap only ships a light map: invert it so it sits in the dark page */
 #map{filter:invert(.92) hue-rotate(180deg) brightness(.9) contrast(.9)}
-footer{background:#04100A;border-top:1px solid var(--line);color:var(--ink);text-align:center;padding:36px 0;font-size:.9rem}
+footer{background:var(--bg-end);border-top:1px solid var(--line);color:var(--ink);text-align:center;padding:36px 0;font-size:.9rem}
 footer a{color:var(--accent-text)}
 
 /* motion: only when the visitor has not asked for less. Everything is fully visible without it. */
