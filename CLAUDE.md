@@ -4,6 +4,10 @@ Band website for Crooked Sink: plain HTML/CSS/JS served by [TrailBase](https://t
 container). The band edits all content in the TrailBase admin UI, so everything a visitor sees comes from tables, not
 from code. Runs on a Synology NAS behind the DSM reverse proxy; `README.md` has the user-facing setup.
 
+## General Rules
+
+- Move all embedded SVGs to files in site/img/
+
 ## Layout
 - `site/`: the static front end, served as TrailBase's `PUBLIC_DIR`. One HTML file per page, `assets/app.js` fills
   them from the record APIs, `assets/style.css`, placeholder images in `img/`, self-hosted font in `assets/fonts/`.

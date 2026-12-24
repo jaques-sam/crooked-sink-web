@@ -21,14 +21,10 @@ const upcoming = (shows, now = new Date()) => shows.filter((show) => new Date(sh
 const STORAGE = { voter: 'cs-voter', vote: (month) => `cs-vote-${month}` }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const ICONS = {
-  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
-  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.5 2 4 5 4.2"/>',
-  youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
-  spotify: '<circle cx="12" cy="12" r="9.5"/><path d="M7 9.5c3.5-1 7-.7 10 1M7.5 12.5c3-.8 6-.5 8.5 1M8 15.3c2.5-.6 5-.4 7 .8"/>',
-}
-const social = (settings) => Object.keys(ICONS).filter((k) => url(settings[k + '_url']))
-  .map((k) => `<a href="${url(settings[k + '_url'])}" aria-label="${k}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></a>`).join('')
+// Every name has an icon in /img/social.svg and a <name>_url column in settings.
+const SOCIALS = ['instagram', 'tiktok', 'youtube', 'spotify']
+const social = (settings) => SOCIALS.filter((k) => url(settings[k + '_url']))
+  .map((k) => `<a href="${url(settings[k + '_url'])}" aria-label="${k}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/img/social.svg#${k}"/></svg></a>`).join('')
 
 const PAGES = [['index.html', 'Home'], ['about.html', 'About'], ['music.html', 'Music'], ['shows.html', 'Shows'], ['contact.html', 'Contact']]
 
